@@ -62,6 +62,7 @@ import com.iattend.app.feature.semester.SemesterViewModel
 import com.iattend.app.feature.settings.AboutScreen
 import com.iattend.app.feature.settings.AppearanceScreen
 import com.iattend.app.feature.settings.LicensesScreen
+import com.iattend.app.feature.settings.MoreAppsScreen
 import com.iattend.app.feature.settings.SettingsScreen
 import com.iattend.app.feature.subject.SubjectDetailScreen
 import com.iattend.app.feature.subject.SubjectEditorScreen
@@ -259,9 +260,11 @@ fun AppNavHost(startDestination: Any) {
                         composable<AboutRoute> {
                             AboutScreen(
                                 onBack = { navController.popBackStack() },
-                                onLicenses = { navController.navigate(LicensesRoute) }
+                                onLicenses = { navController.navigate(LicensesRoute) },
+                                onMoreApps = { navController.navigate(MoreAppsRoute) }
                             )
                         }
+                        composable<MoreAppsRoute> { MoreAppsScreen(onBack = { navController.popBackStack() }) }
                         composable<LicensesRoute> { LicensesScreen(onBack = { navController.popBackStack() }) }
                         composable<InsightsRoute> { InsightsScreen() }
                         composable<AppearanceRoute> { AppearanceScreen(onBack = { navController.popBackStack() }) }

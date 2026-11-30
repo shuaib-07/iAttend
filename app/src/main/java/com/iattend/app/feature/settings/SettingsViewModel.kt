@@ -68,6 +68,10 @@ class SettingsViewModel @Inject constructor(
         .map { it.accentColor }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "FOREST")
 
+    val showHomeGradient: StateFlow<Boolean> = settingsRepository.settings
+        .map { it.showHomeGradient }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
     val classReminderDefaultOffsets: StateFlow<String> = settingsRepository.settings
         .map { it.classReminderDefaultOffsets }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "10")
@@ -134,6 +138,12 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settingsRepository.setAccentColor(color)
             UpcomingClassesWidget().updateAll(context)
+        }
+    }
+
+    fun setShowHomeGradient(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setShowHomeGradient(enabled)
         }
     }
 

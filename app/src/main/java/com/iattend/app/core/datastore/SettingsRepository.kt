@@ -54,6 +54,7 @@ data class AppSettings(
     val autoBackupFolderUri: String? = null,
     val lastSeenVersion: String = "",
     val autoCheckUpdates: Boolean = true,
+    val showHomeGradient: Boolean = true,
     /** -1 = not started, 0..TUTORIAL_STEP_COUNT-1 = in progress, TUTORIAL_STEP_COUNT = done. */
     val tutorialStep: Int = -1,
     val timeFormat: TimeFormat = TimeFormat.TWELVE_HOUR,
@@ -81,6 +82,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         val ACCENT_COLOR = stringPreferencesKey("accent_color")
         val LAST_SEEN_VERSION = stringPreferencesKey("last_seen_version")
         val AUTO_CHECK_UPDATES = booleanPreferencesKey("auto_check_updates")
+        val SHOW_HOME_GRADIENT = booleanPreferencesKey("show_home_gradient")
         val TUTORIAL_STEP = androidx.datastore.preferences.core.intPreferencesKey("tutorial_step")
         val TIME_FORMAT = stringPreferencesKey("time_format")
         val CALENDAR_VIEW_MODE = stringPreferencesKey("calendar_view_mode")
@@ -105,6 +107,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
             accentColor = prefs[Keys.ACCENT_COLOR] ?: "FOREST",
             lastSeenVersion = prefs[Keys.LAST_SEEN_VERSION] ?: "",
             autoCheckUpdates = prefs[Keys.AUTO_CHECK_UPDATES] ?: true,
+            showHomeGradient = prefs[Keys.SHOW_HOME_GRADIENT] ?: true,
             tutorialStep = prefs[Keys.TUTORIAL_STEP] ?: -1,
             timeFormat = prefs[Keys.TIME_FORMAT]?.let { runCatching { TimeFormat.valueOf(it) }.getOrNull() } ?: TimeFormat.TWELVE_HOUR,
             activeSemesterId = prefs[Keys.ACTIVE_SEMESTER_ID]
@@ -209,6 +212,10 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         dataStore.edit { it[Keys.ACCENT_COLOR] = color }
     }
 
+    suspend fun setShowHomeGradient(enabled: Boolean) {
+        dataStore.edit { it[Keys.SHOW_HOME_GRADIENT] = enabled }
+    }
+
     suspend fun applyTemplateSettings(template: com.iattend.app.core.data.export.TemplateSettings) {
         dataStore.edit { prefs ->
             prefs[Keys.REQUIRED_PERCENTAGE] = template.requiredPercentageDefault
@@ -234,6 +241,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
             prefs[Keys.AUTO_BACKUP_FREQUENCY] = settings.autoBackupFrequency.name
             prefs[Keys.ACCENT_COLOR] = settings.accentColor
             prefs[Keys.AUTO_CHECK_UPDATES] = settings.autoCheckUpdates
+            prefs[Keys.SHOW_HOME_GRADIENT] = settings.showHomeGradient
             prefs[Keys.TIME_FORMAT] = settings.timeFormat.name
             // autoBackupFolderUri deliberately not restored - a SAF tree URI grant is device/user-specific
             // and won't resolve on a different device or after a reinstall; falls back to the app-private default.

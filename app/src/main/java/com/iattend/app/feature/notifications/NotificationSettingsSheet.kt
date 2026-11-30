@@ -13,15 +13,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -69,7 +72,14 @@ fun NotificationSettingsSheetContent(onDismiss: () -> Unit, viewModel: SettingsV
             Text("Class reminders", modifier = Modifier.weight(1f))
             Switch(
                 checked = remindersEnabled,
-                onCheckedChange = null
+                onCheckedChange = null,
+                thumbContent = {
+                    Icon(
+                        imageVector = if (remindersEnabled) Icons.Default.Notifications else Icons.Default.Close,
+                        contentDescription = null,
+                        modifier = Modifier.size(SwitchDefaults.IconSize)
+                    )
+                }
             )
         }
         if (remindersEnabled && !viewModel.canScheduleExactAlarms()) {

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -95,11 +96,20 @@ fun HomeScreen(
         }
     }
 
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = LocalNavigationContentPadding.current)
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (state.showHomeGradient) {
+            AliveGradient(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(280.dp)
+            )
+        }
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = LocalNavigationContentPadding.current)
+        ) {
         item {
             if ((semesterState.isViewingArchived || semesterState.isViewingInactive) && semesterState.activeSemester != null) {
                 ArchivedSemesterBanner(
@@ -282,6 +292,7 @@ fun HomeScreen(
             onDismiss = { showBunkSimulatorSheet = false }
         )
     }
+    }
 }
 
 @Composable
@@ -373,42 +384,47 @@ private fun SubjectSummaryCard(
                 )
                 val needed = summary.stats.classesNeeded
                 val canSkip = summary.stats.classesCanSkip
-                val (pillBg, pillContent) = when {
-                    needed != null && needed > 0 ->
-                        MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f) to MaterialTheme.colorScheme.error
-                    canSkip != null && canSkip >= 2 ->
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f) to MaterialTheme.colorScheme.primary
-                    else ->
-                        MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f) to MaterialTheme.colorScheme.tertiary
-                }
-                Box(
-                    modifier = Modifier
-                        .padding(top = 1.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(pillBg)
-                        .clickable { onOpenBunkSimulator(summary.subject.id) }
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                val remaining = summary.stats.remaining
+                val hasActiveRemainingClasses = remaining != null && remaining > 0
+
+                if (hasActiveRemainingClasses) {
+                    val (pillBg, pillContent) = when {
+                        needed != null && needed > 0 ->
+                            MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f) to MaterialTheme.colorScheme.error
+                        canSkip != null && canSkip >= 2 ->
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f) to MaterialTheme.colorScheme.primary
+                        else ->
+                            MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f) to MaterialTheme.colorScheme.tertiary
+                    }
+                    Box(
+                        modifier = Modifier
+                            .padding(top = 1.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(pillBg)
+                            .clickable { onOpenBunkSimulator(summary.subject.id) }
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Calculate,
-                            contentDescription = "Bunk Simulator",
-                            tint = pillContent,
-                            modifier = Modifier.size(12.dp)
-                        )
-                        Text(
-                            text = when {
-                                needed == null -> "Bunk Simulator"
-                                needed > 0 -> "Needs $needed more to hit ${summary.requiredPercentage.toInt()}%"
-                                else -> "Can skip $canSkip and stay above ${summary.requiredPercentage.toInt()}%"
-                            },
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = pillContent
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Calculate,
+                                contentDescription = "Bunk Simulator",
+                                tint = pillContent,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Text(
+                                text = when {
+                                    needed == null -> "Bunk Simulator"
+                                    needed > 0 -> "Needs $needed more to hit ${summary.requiredPercentage.toInt()}%"
+                                    else -> "Can skip $canSkip and stay above ${summary.requiredPercentage.toInt()}%"
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = pillContent
+                            )
+                        }
                     }
                 }
             }

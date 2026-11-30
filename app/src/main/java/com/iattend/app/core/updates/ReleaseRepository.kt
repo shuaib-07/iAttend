@@ -111,23 +111,33 @@ class ReleaseRepository @Inject constructor(
         return listOf(
             FeatureHighlight(
                 category = "NEW FEATURE",
-                title = "Home Screen Exam Tracker",
-                description = "Track upcoming exams for the next 7 days right on your home screen with countdown badges (\"Tomorrow\", \"In 3d\") and direct quick-action chips to record them as Attempted or Missed. Past un-entered exams prompt you automatically."
+                title = "Living Home Gradient",
+                description = "Experience an elegant, living ambient color-wash across the top of your home screen that breathes and drifts using your selected theme's accent colors."
             ),
             FeatureHighlight(
                 category = "NEW FEATURE",
-                title = "Attendance Exemptions",
-                description = "Turn off attendance weightage for non-credit hours (like Library, Seminar, or Mentor sessions) in recurring timetable slots, extra revision classes, or individual calendar days so they don't impact your percentage."
+                title = "AMOLED Black Night Mode",
+                description = "Activate pure pitch-black backgrounds for OLED displays with an animated nightfall sweep and sparkling starfield directly from Appearance Settings."
+            ),
+            FeatureHighlight(
+                category = "NEW FEATURE",
+                title = "Contextual Setting Toggles",
+                description = "Settings switches now feature dedicated status icons (notifications bell, sync, cloud backup, theme palette) and clean disable indicators."
+            ),
+            FeatureHighlight(
+                category = "NEW FEATURE",
+                title = "Developer Projects & Community",
+                description = "Discover other open-source projects (Termizen, Bookvisor), rate iAttend on GitHub or Orion Store, and easily share the app with classmates."
             ),
             FeatureHighlight(
                 category = "IMPROVEMENT",
-                title = "Exam Period & Lifecycle",
-                description = "Semesters no longer prematurely archive the moment classes stop. Your workspace stays active through finals with a dedicated \"Exam Period\" badge, and only concludes when you switch to a new semester."
+                title = "Smart Exam-Period Attendance",
+                description = "Classes that have concluded for the term automatically hide redundant \"Can skip 0\" pills, keeping your subject breakdown clean and focused during finals."
             ),
             FeatureHighlight(
                 category = "IMPROVEMENT",
-                title = "Revision & Extra Classes",
-                description = "Extra revision lectures and practical sessions held during exam week past your nominal class end date now properly count toward your attendance statistics."
+                title = "Streamlined Insights",
+                description = "Decluttered the analytics dashboard to give prominence to your weekly balance trend, activity heatmap, and streak metrics."
             )
         )
     }

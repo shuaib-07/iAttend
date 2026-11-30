@@ -51,6 +51,9 @@ import com.iattend.app.core.ui.PreferenceSwitch
 import com.iattend.app.core.ui.SquircleIconButton
 import com.iattend.app.core.ui.overScrollVertical
 import com.iattend.app.ui.theme.*
+import androidx.compose.material.icons.filled.Palette
+import com.iattend.app.feature.settings.components.AmoledThemeSelector
+import com.iattend.app.feature.settings.components.HomeGradientSelector
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -112,10 +115,10 @@ fun AppearanceSelectors(viewModel: SettingsViewModel) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
-    // Theme 4-box selector (System / Light / Dark / Amoled) — Cashiro 3-box idea extended
+    // Theme 3-box selector (System / Light / Dark) + AMOLED Black & Home Gradient cards
     Column(
         modifier = Modifier.animateContentSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text("Theme", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(horizontal = 16.dp))
         Row(
@@ -141,21 +144,22 @@ fun AppearanceSelectors(viewModel: SettingsViewModel) {
             ThemeBox(
                 label = "Dark",
                 icon = Icons.Default.DarkMode,
-                selected = themeMode == ThemeMode.DARK,
-                onClick = { viewModel.setThemeMode(ThemeMode.DARK) },
-                shape = RoundedCornerShape(4.dp),
-                modifier = Modifier.weight(1f)
-            )
-            ThemeBox(
-                label = "Amoled",
-                icon = Icons.Default.DarkMode,
-                selected = themeMode == ThemeMode.AMOLED,
-                onClick = { viewModel.setThemeMode(ThemeMode.AMOLED) },
+                selected = themeMode == ThemeMode.DARK || themeMode == ThemeMode.AMOLED,
+                onClick = { if (themeMode != ThemeMode.DARK && themeMode != ThemeMode.AMOLED) viewModel.setThemeMode(ThemeMode.DARK) },
                 shape = RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp),
                 modifier = Modifier.weight(1f)
             )
         }
 
+        Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+            AmoledThemeSelector(viewModel = viewModel)
+        }
+
+        Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+            HomeGradientSelector(viewModel = viewModel)
+        }
+
+        Text("Navigation Bar Style", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp))
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -190,6 +194,7 @@ fun AppearanceSelectors(viewModel: SettingsViewModel) {
                     subtitle = "Material You — from wallpaper",
                     checked = dynamicColorEnabled,
                     onCheckedChange = viewModel::setDynamicColorEnabled,
+                    checkedIcon = Icons.Default.Palette,
                     isSingle = false,
                     isFirst = true,
                     padding = PaddingValues(horizontal = 16.dp)

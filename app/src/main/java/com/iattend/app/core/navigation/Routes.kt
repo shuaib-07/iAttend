@@ -30,6 +30,7 @@ import kotlinx.serialization.Serializable
 @Serializable object AllAssessmentsRoute
 @Serializable object AddAssessmentRoute
 @Serializable object AboutRoute
+@Serializable object MoreAppsRoute
 @Serializable object LicensesRoute
 
 /** Top-level destinations that get a persistent bottom nav bar entry. */

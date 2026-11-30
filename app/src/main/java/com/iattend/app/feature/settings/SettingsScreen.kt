@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Folder
@@ -54,6 +55,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -452,7 +454,17 @@ private fun AutoBackupSheetContent(viewModel: SettingsViewModel, onDismiss: () -
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("Enable automated backups", modifier = Modifier.weight(1f))
-            Switch(checked = enabled, onCheckedChange = viewModel::setAutoBackupEnabled)
+            Switch(
+                checked = enabled,
+                onCheckedChange = viewModel::setAutoBackupEnabled,
+                thumbContent = {
+                    Icon(
+                        imageVector = if (enabled) Icons.Default.CloudSync else Icons.Default.Close,
+                        contentDescription = null,
+                        modifier = Modifier.size(SwitchDefaults.IconSize)
+                    )
+                }
+            )
         }
         if (enabled) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

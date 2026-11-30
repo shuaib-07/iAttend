@@ -102,7 +102,8 @@ data class HomeState(
     val overdueAssessments: List<UpcomingAssessmentItem> = emptyList(),
     val currentStreak: Int = 0,
     val bestStreak: Int = 0,
-    val markedOccurrences: List<ClassOccurrence> = emptyList()
+    val markedOccurrences: List<ClassOccurrence> = emptyList(),
+    val showHomeGradient: Boolean = true
 ) {
     /** Projected total when any subject has one (Known/Computed), else falls back to marked-so-far. */
     val summaryDenominator: Int get() = if (projectedTotal > 0) projectedTotal else overallTotal
@@ -347,7 +348,8 @@ class HomeViewModel @Inject constructor(
             overdueAssessments = overdueAssessments,
             currentStreak = streakStats.currentStreak,
             bestStreak = streakStats.bestStreak,
-            markedOccurrences = markedOccurrences
+            markedOccurrences = markedOccurrences,
+            showHomeGradient = settings.showHomeGradient
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeState())
 

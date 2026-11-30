@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 
 @Composable
@@ -27,6 +28,9 @@ fun PreferenceSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     leadingIcon: (@Composable () -> Unit)? = null,
+    checkedIcon: ImageVector = Icons.Outlined.Check,
+    uncheckedIcon: ImageVector = Icons.Outlined.Close,
+    enabled: Boolean = true,
     padding: PaddingValues = listItemPadding,
     isFirst: Boolean = false,
     isLast: Boolean = false,
@@ -38,17 +42,23 @@ fun PreferenceSwitch(
         exit = fadeOut() + slideOutVertically { -it / 4 }
     ) {
         ListItem(
-            modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+            modifier = Modifier.toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            ),
             headline = { Text(title) },
             supporting = { if (subtitle.isNotEmpty()) Text(subtitle) },
             leading = leadingIcon,
             trailing = {
                 Switch(
                     checked = checked,
+                    enabled = enabled,
                     onCheckedChange = null,
                     thumbContent = {
                         Icon(
-                            if (checked) Icons.Outlined.Check else Icons.Outlined.Close,
+                            imageVector = if (checked) checkedIcon else uncheckedIcon,
                             contentDescription = null,
                             modifier = Modifier.size(SwitchDefaults.IconSize)
                         )

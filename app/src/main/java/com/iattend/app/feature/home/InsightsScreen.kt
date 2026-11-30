@@ -91,21 +91,6 @@ fun InsightsScreen(viewModel: HomeViewModel = hiltViewModel()) {
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        if (state.subjects.isNotEmpty()) {
-            item {
-                Text(
-                    "Comparison",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
-                )
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        state.subjects.forEach { summary -> SubjectBarRow(summary) }
-                    }
-                }
-            }
-        }
 
         // Semesters comparison if multiple semesters exist
         if (state.allSemestersStats.size > 1) {
@@ -214,46 +199,6 @@ fun InsightsScreen(viewModel: HomeViewModel = hiltViewModel()) {
         BunkSimulatorBottomSheet(
             initialSubjectId = null,
             onDismiss = { showBunkSimulator = false }
-        )
-    }
-}
-
-@Composable
-private fun SubjectBarRow(summary: SubjectSummary) {
-    val belowThreshold = summary.total > 0 && summary.percentage < summary.requiredPercentage
-    val barColor = if (belowThreshold) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    val fraction by animateFloatAsState(
-        targetValue = (summary.percentage / 100f).coerceIn(0f, 1f),
-        animationSpec = Motion.gentle(),
-        label = "subjectBarFraction"
-    )
-
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            summary.subject.name,
-            style = MaterialTheme.typography.bodySmall,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.width(112.dp)
-        )
-        Box(
-            modifier = Modifier
-                .weight(1f)
-                .height(10.dp)
-                .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.extraSmall)
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .fillMaxWidth(fraction)
-                    .background(barColor, MaterialTheme.shapes.extraSmall)
-            )
-        }
-        Text(
-            "${summary.percentage.toInt()}%",
-            style = MaterialTheme.typography.bodySmall,
-            color = barColor,
-            modifier = Modifier.widthIn(min = 40.dp)
         )
     }
 }
